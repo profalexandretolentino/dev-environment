@@ -1,0 +1,78 @@
+# Operating systems
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs
+
+*.log
+logs/
+
+# Temporary files
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Environment variables and secrets
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node.js
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+dist/
+build/
+.cache/
+
+# Python
+
+.venv/
+venv/
+env/
+**pycache**/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Package and tool caches
+
+.pnpm-store/
+.npm/
+.uv-cache/
+
+# Generated files
+
+tmp/
+temp/
+output/
+
+# Local configuration
+
+local/
+*.local
+
+# OneDrive synchronization files
+
+~$*

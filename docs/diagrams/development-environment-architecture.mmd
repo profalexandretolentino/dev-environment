@@ -1,0 +1,30 @@
+flowchart TD
+    desktop[Desktop<br/>Windows + WSL]
+    laptop[Laptop<br/>Windows + WSL]
+    institutional[Authorized institutional computers]
+    github[GitHub<br/>Source of truth]
+    cloud[Cloud workspace synchronization]
+    tailscale[Tailscale<br/>Private network]
+    homelab[Homelab<br/>Ubuntu Server]
+    docker[Docker Engine<br/>Docker Compose]
+    portainer[Portainer]
+    services[Databases<br/>APIs<br/>Application services]
+
+    desktop --> github
+    laptop --> github
+    institutional --> github
+
+    desktop <--> cloud
+    laptop <--> cloud
+    institutional <--> cloud
+
+    desktop --> tailscale
+    laptop --> tailscale
+    institutional --> tailscale
+
+    tailscale --> homelab
+    github --> homelab
+
+    homelab --> docker
+    docker --> portainer
+    docker --> services
