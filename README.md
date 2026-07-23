@@ -1,41 +1,106 @@
 # Dev Environment
 
-> Standardized, reproducible, and documented development environment.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-WSL-E95420?logo=ubuntu&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-11-0078D6?logo=windows&logoColor=white)
+![Git](https://img.shields.io/badge/Git-Version_Control-F05032?logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)
+![Status](https://img.shields.io/badge/Status-Active-success)
 
-[Português](#português) | [English](#english)
+<!-- Future -->
+
+<!-- ![CI](https://github.com/profalexandretolentino/dev-environment/actions/workflows/validate.yml/badge.svg) -->
+
+> **Standardized, reproducible, documented and continuously evolving development environment.**
+
+🇺🇸 **English** | 🇧🇷 **Português**
 
 ---
 
-## English
+# English
 
-### Overview
+## Overview
 
-This repository documents the architecture, tools, configuration standards, workflows, automation scripts, and engineering decisions used to maintain a consistent development environment across multiple computers.
+This repository documents the architecture, standards, tooling, workflows, automation scripts, and engineering decisions used to maintain a consistent development environment across multiple computers.
 
-The environment is designed around a clear separation of responsibilities:
+The project follows a simple philosophy:
 
-- Development happens locally on Windows and Ubuntu WSL.
-- GitHub is the source of truth for source code and documentation.
-- The workspace can be synchronized between authorized computers.
-- Infrastructure services are centralized in a remote Homelab.
-- Docker, Portainer, databases, APIs, and deployed services run primarily in the Homelab.
+> **Develop → Document → Validate → Automate → Improve**
 
-The project is intended to serve both as a reproducible environment guide and as a long-term engineering knowledge base.
+Rather than documenting a finished environment, this repository serves as a **living engineering documentation project**, evolving continuously through documented sprints and technical improvements.
 
-### Goals
+---
 
-- Standardize development environments across computers.
-- Make new-machine setup reproducible.
-- Document technical and architectural decisions.
-- Automate repetitive setup and validation tasks.
-- Maintain consistent versions, tools, and conventions.
-- Separate application development from infrastructure operations.
+# Architecture
+
+```mermaid
+flowchart TD
+
+A[Windows Workstation]
+B[Ubuntu WSL]
+C[Developer Toolchain]
+D[GitHub]
+E[Homelab Infrastructure]
+
+A --> B
+B --> C
+C --> D
+C --> E
+
+subgraph Toolchain
+Git
+GitHubCLI[GitHub CLI]
+SSH
+Node
+npm
+pnpm
+Python
+uv
+VSCode[Visual Studio Code]
+end
+```
+
+---
+
+# Quick Start
+
+Clone the repository:
+
+```bash
+git clone git@github.com:profalexandretolentino/dev-environment.git
+cd dev-environment
+```
+
+Bootstrap a new workstation:
+
+```bash
+./scripts/bootstrap.sh
+```
+
+Validate the environment:
+
+```bash
+./scripts/dev-check.sh
+```
+
+---
+
+# Goals
+
+- Standardize development environments.
+- Reproduce a new workstation consistently.
+- Document engineering decisions.
+- Automate workstation setup.
+- Automate environment validation.
+- Separate development from infrastructure.
 - Build a reusable engineering knowledge base.
-- Record the evolution of the environment over time.
+- Continuously improve the engineering workflow.
 
-### Core Technologies
+---
 
-#### Development workstations
+# Core Technologies
+
+## Development
 
 - Windows
 - Ubuntu WSL
@@ -51,7 +116,7 @@ The project is intended to serve both as a reproducible environment guide and as
 - pip
 - uv
 
-#### Infrastructure
+## Infrastructure
 
 - Ubuntu Server
 - Docker Engine
@@ -60,135 +125,257 @@ The project is intended to serve both as a reproducible environment guide and as
 - Tailscale
 - Homelab
 
-#### Synchronization and version control
+---
 
-- GitHub for version control and source-of-truth repositories
-- Cloud synchronization for workspace availability across authorized computers
-
-### Architecture Principles
-
-1. **Reproducibility**
-   A new computer should be configurable using documented steps and automation scripts.
-
-2. **Documentation first**
-   Relevant configuration and architecture decisions must be documented.
-
-3. **Infrastructure as code**
-   Infrastructure definitions should remain version-controlled whenever possible.
-
-4. **Separation of responsibilities**
-   Development workstations are used for coding. The Homelab hosts infrastructure and deployed services.
-
-5. **GitHub as the source of truth**
-   Cloud synchronization improves file availability but does not replace Git.
-
-6. **Security by design**
-   Remote access should use authenticated and encrypted channels such as SSH and Tailscale.
-
-7. **Continuous improvement**
-   The environment evolves through documented sprints, reviews, and public technical releases.
-
-### Repository Structure
+# Repository Structure
 
 ```text
 dev-environment/
+│
 ├── .github/
 ├── assets/
 │   ├── diagrams/
 │   └── images/
+│
 ├── docs/
 │   ├── adr/
 │   ├── diagrams/
+│   ├── security/
 │   ├── setup/
 │   └── workflows/
+│
 ├── scripts/
+│   ├── bootstrap.sh
+│   └── dev-check.sh
+│
 ├── templates/
-├── .gitignore
+│
 ├── LICENSE
 └── README.md
 ```
 
-### Directory Responsibilities
+---
 
-| Directory        | Responsibility                                                |
-| ---------------- | ------------------------------------------------------------- |
-| `.github`        | GitHub-specific templates and repository configuration        |
-| `assets`         | Images and rendered visual resources                          |
-| `docs/adr`       | Architecture Decision Records                                 |
-| `docs/diagrams`  | Mermaid diagrams and architecture visualizations              |
-| `docs/setup`     | Installation and configuration guides                         |
-| `docs/workflows` | Development, deployment, backup, and operational workflows    |
-| `scripts`        | Bootstrap, configuration, validation, and maintenance scripts |
-| `templates`      | Reusable configuration and project templates                  |
+# Repository Workflow
 
-### Naming Convention
+```text
+Develop
+     │
+     ▼
+Document
+     │
+     ▼
+Validate
+     │
+     ▼
+Commit
+     │
+     ▼
+Pull Request
+     │
+     ▼
+GitHub Actions
+     │
+     ▼
+Merge
+     │
+     ▼
+Release
+```
 
-Repository directories and files use lowercase names separated by hyphens.
+---
+
+# Main Scripts
+
+## bootstrap.sh
+
+Automates the provisioning of a new workstation.
+
+Responsibilities:
+
+- Install required packages
+- Configure Git
+- Configure GitHub CLI
+- Install Node.js
+- Install npm
+- Install pnpm
+- Install Python
+- Install uv
+- Prepare workspace
+- Validate installation
+
+---
+
+## dev-check.sh
+
+Validates whether the workstation is correctly configured.
+
+Checks include:
+
+- Ubuntu WSL
+- Git
+- GitHub CLI
+- SSH
+- Node.js
+- npm
+- pnpm
+- Python
+- uv
+- Visual Studio Code
+- Workspace configuration
+
+---
+
+# Engineering Principles
+
+### Reproducibility
+
+A new machine should be configured using documented steps and automation.
+
+### Documentation First
+
+Configuration and architectural decisions must be documented.
+
+### Infrastructure as Code
+
+Infrastructure definitions should remain version controlled whenever possible.
+
+### Separation of Responsibilities
+
+Development happens locally.
+
+Infrastructure runs in the Homelab.
+
+### GitHub as the Source of Truth
+
+Cloud synchronization improves availability but never replaces Git.
+
+### Security by Design
+
+Authentication and encrypted communication should always be preferred.
+
+### Continuous Improvement
+
+The environment evolves through documented engineering sprints.
+
+---
+
+# Current Status
+
+## Completed
+
+- ✅ Repository structure
+- ✅ Workstation documentation
+- ✅ Git documentation
+- ✅ GitHub documentation
+- ✅ Ubuntu WSL documentation
+- ✅ VS Code documentation
+- ✅ Bootstrap script
+- ✅ Environment validation script
+- ✅ Public documentation policy
+- ✅ Engineering architecture
+- ✅ SSH authentication
+
+---
+
+# Roadmap
+
+- ✅ Standardize workstation documentation
+- ✅ Create bootstrap script
+- ✅ Create validation script
+- ✅ Define documentation policy
+- ✅ Establish repository architecture
+
+### Next Sprint
+
+- ⬜ GitHub Actions validation
+- ⬜ ShellCheck workflow
+- ⬜ Markdown lint
+- ⬜ Automated documentation validation
+- ⬜ Architecture Decision Records (ADR)
+- ⬜ Dependabot
+- ⬜ Versioned Releases
+- ⬜ Expand Homelab documentation
+
+---
+
+# Naming Convention
+
+Repositories, folders, scripts, documentation and diagrams follow the convention:
+
+- lowercase
+- hyphen-separated
+- descriptive names
 
 Examples:
 
 ```text
 dev-environment
+bootstrap.sh
 ubuntu-wsl.md
-configure-git.sh
 development-workflow.md
 ```
 
-This convention is applied across repositories, directories, documentation files, scripts, and diagrams whenever technically appropriate.
+---
 
-### Current Status
-
-This repository is under active development.
-
-The initial environment foundation has been defined, and the current sprint focuses on documentation, architecture records, reusable scripts, and environment validation.
-
-### Roadmap
-
-- Complete workstation setup documentation
-- Document the Homelab architecture
-- Create Architecture Decision Records
-- Add environment validation scripts
-- Add machine bootstrap scripts
-- Add reusable project templates
-- Improve VS Code and GitHub Copilot Chat configuration
-- Create public sprint releases and technical development logs
-
-### License
+# License
 
 This project is licensed under the MIT License.
 
 ---
 
-## Português
+# Português
 
-### Visão geral
+## Visão Geral
 
-Este repositório documenta a arquitetura, as ferramentas, os padrões de configuração, os fluxos de trabalho, os scripts de automação e as decisões de engenharia utilizadas para manter um ambiente de desenvolvimento consistente em diferentes computadores.
+Este repositório documenta a arquitetura, os padrões, as ferramentas, os fluxos de trabalho, os scripts de automação e as decisões de engenharia utilizadas para manter um ambiente de desenvolvimento consistente entre diferentes computadores.
 
-O ambiente foi projetado com uma separação clara de responsabilidades:
+O projeto segue uma filosofia simples:
 
-- O desenvolvimento acontece localmente no Windows e no Ubuntu WSL.
-- O GitHub é a fonte oficial do código e da documentação.
-- O workspace pode ser sincronizado entre computadores autorizados.
-- Os serviços de infraestrutura são centralizados em um Homelab remoto.
-- Docker, Portainer, bancos de dados, APIs e serviços publicados executam prioritariamente no Homelab.
+> **Desenvolver → Documentar → Validar → Automatizar → Melhorar**
 
-O projeto serve simultaneamente como guia de reprodução do ambiente e como uma base de conhecimento técnico de longo prazo.
+Mais do que documentar um ambiente pronto, este repositório funciona como uma **documentação viva de engenharia**, evoluindo continuamente por meio de sprints e melhorias técnicas.
 
-### Objetivos
+---
 
-- Padronizar o ambiente de desenvolvimento entre computadores.
-- Tornar reproduzível a configuração de uma máquina nova.
-- Documentar decisões técnicas e arquiteturais.
-- Automatizar tarefas repetitivas de configuração e validação.
-- Manter versões, ferramentas e convenções consistentes.
-- Separar desenvolvimento de aplicações e operação de infraestrutura.
-- Construir uma base reutilizável de conhecimento de engenharia.
-- Registrar a evolução do ambiente ao longo do tempo.
+## Início Rápido
 
-### Tecnologias principais
+Clone o repositório:
 
-#### Estações de desenvolvimento
+```bash
+git clone git@github.com:profalexandretolentino/dev-environment.git
+cd dev-environment
+```
+
+Configure uma nova máquina:
+
+```bash
+./scripts/bootstrap.sh
+```
+
+Valide o ambiente:
+
+```bash
+./scripts/dev-check.sh
+```
+
+---
+
+## Objetivos
+
+- Padronizar ambientes de desenvolvimento.
+- Tornar reproduzível a configuração de uma nova máquina.
+- Documentar decisões de engenharia.
+- Automatizar configuração e validação.
+- Separar desenvolvimento de infraestrutura.
+- Construir uma base reutilizável de conhecimento.
+- Evoluir continuamente o ambiente.
+
+---
+
+## Tecnologias
+
+### Desenvolvimento
 
 - Windows
 - Ubuntu WSL
@@ -204,7 +391,7 @@ O projeto serve simultaneamente como guia de reprodução do ambiente e como uma
 - pip
 - uv
 
-#### Infraestrutura
+### Infraestrutura
 
 - Ubuntu Server
 - Docker Engine
@@ -213,99 +400,51 @@ O projeto serve simultaneamente como guia de reprodução do ambiente e como uma
 - Tailscale
 - Homelab
 
-#### Sincronização e versionamento
+---
 
-- GitHub para versionamento e como fonte oficial dos repositórios
-- Sincronização em nuvem para disponibilizar o workspace entre computadores autorizados
+## Scripts Principais
 
-### Princípios de arquitetura
+### bootstrap.sh
 
-1. **Reprodutibilidade**
-   Um computador novo deve poder ser configurado por meio de documentação e scripts de automação.
+Responsável por preparar automaticamente uma nova estação de desenvolvimento.
 
-2. **Documentação em primeiro lugar**
-   Configurações e decisões arquiteturais relevantes devem ser documentadas.
+### dev-check.sh
 
-3. **Infraestrutura como código**
-   As definições de infraestrutura devem permanecer versionadas sempre que possível.
+Responsável por validar se todo o ambiente está corretamente configurado.
 
-4. **Separação de responsabilidades**
-   As estações são utilizadas para desenvolvimento. O Homelab hospeda a infraestrutura e os serviços publicados.
+---
 
-5. **GitHub como fonte oficial**
-   A sincronização em nuvem melhora a disponibilidade dos arquivos, mas não substitui o Git.
+## Situação Atual
 
-6. **Segurança desde a concepção**
-   O acesso remoto deve utilizar canais autenticados e criptografados, como SSH e Tailscale.
+### Concluído
 
-7. **Melhoria contínua**
-   O ambiente evolui por meio de sprints documentadas, revisões e publicações técnicas.
+- ✅ Estrutura do repositório
+- ✅ Documentação das estações
+- ✅ Documentação do Git
+- ✅ Documentação do GitHub
+- ✅ Documentação do Ubuntu WSL
+- ✅ Documentação do VS Code
+- ✅ Script de bootstrap
+- ✅ Script de validação
+- ✅ Política de documentação pública
+- ✅ Arquitetura de engenharia
+- ✅ Autenticação SSH
 
-### Estrutura do repositório
+---
 
-```text
-dev-environment/
-├── .github/
-├── assets/
-│   ├── diagrams/
-│   └── images/
-├── docs/
-│   ├── adr/
-│   ├── diagrams/
-│   ├── setup/
-│   └── workflows/
-├── scripts/
-├── templates/
-├── .gitignore
-├── LICENSE
-└── README.md
-```
+## Próxima Sprint
 
-### Responsabilidade dos diretórios
+- GitHub Actions
+- ShellCheck
+- Markdown Lint
+- Validação automática
+- ADR
+- Dependabot
+- Releases versionadas
+- Expansão da documentação do Homelab
 
-| Diretório        | Responsabilidade                                           |
-| ---------------- | ---------------------------------------------------------- |
-| `.github`        | Templates e configurações específicas do GitHub            |
-| `assets`         | Imagens e recursos visuais renderizados                    |
-| `docs/adr`       | Registros de decisões arquiteturais                        |
-| `docs/diagrams`  | Diagramas Mermaid e visualizações da arquitetura           |
-| `docs/setup`     | Guias de instalação e configuração                         |
-| `docs/workflows` | Fluxos de desenvolvimento, deploy, backup e operação       |
-| `scripts`        | Scripts de bootstrap, configuração, validação e manutenção |
-| `templates`      | Templates reutilizáveis de configuração e projetos         |
+---
 
-### Convenção de nomenclatura
-
-Os diretórios e arquivos utilizam nomes em letras minúsculas, com palavras separadas por hífen.
-
-Exemplos:
-
-```text
-dev-environment
-ubuntu-wsl.md
-configure-git.sh
-development-workflow.md
-```
-
-Essa convenção será aplicada aos repositórios, diretórios, documentos, scripts e diagramas sempre que tecnicamente adequado.
-
-### Situação atual
-
-Este repositório está em desenvolvimento ativo.
-
-A fundação inicial do ambiente já foi definida, e a sprint atual está concentrada na documentação, nos registros arquiteturais, nos scripts reutilizáveis e na validação do ambiente.
-
-### Roadmap
-
-- Concluir a documentação das estações de trabalho
-- Documentar a arquitetura do Homelab
-- Criar os registros de decisões arquiteturais
-- Adicionar scripts de validação do ambiente
-- Adicionar scripts de configuração de novas máquinas
-- Criar templates reutilizáveis para projetos
-- Melhorar a configuração do VS Code e do GitHub Copilot Chat
-- Criar releases públicas e diários técnicos das sprints
-
-### Licença
+## Licença
 
 Este projeto está licenciado sob a licença MIT.
